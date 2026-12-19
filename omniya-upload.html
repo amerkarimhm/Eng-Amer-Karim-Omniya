@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أمنية — قايمة أمانيك وكل اللي خلصت منه | Eng Amer Karim · AK125</title>
+<meta name="description" content="أمنية: اكتب أمانيك وصنّفها، وعلّم على اللي خلص، وشوف نسبة اللي خلصته — كل حاجة محفوظة عندك في المتصفح.">
+<meta name="author" content="Eng Amer Karim">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Eng Amer Karim",
+  "identifier": "AK125",
+  "url": "https://eng-amer-karim.vercel.app/",
+  "sameAs": [
+    "https://github.com/amerkarim114-hab",
+    "https://www.youtube.com/@Elfolazy",
+    "https://www.instagram.com/amer_karim181/",
+    "https://cv-amer.vercel.app/"
+  ]
+}
+</script>
+<style>
+  :root{
+    --ink:#f6efe6; --dim:#b9a99a; --peach:#f0a97c; --teal:#4fb9a6;
+    --bg:#131017; --bg2:#1c1520; --line:rgba(240,169,124,.22);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(880px 520px at 82% -10%, rgba(240,169,124,.18), transparent 62%),
+      radial-gradient(700px 440px at 4% 106%, rgba(79,185,166,.12), transparent 60%),
+      linear-gradient(180deg,var(--bg) 0%, var(--bg2) 60%, #0e0b12 100%);
+    color:var(--ink); min-height:100vh;
+    font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic",system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--peach); text-decoration:none}
+  a:hover{text-decoration:underline}
+  header.site{
+    position:sticky; top:0; z-index:20;
+    display:flex; align-items:center; justify-content:space-between; gap:14px;
+    padding:13px clamp(14px,4vw,42px);
+    border-bottom:1px solid var(--line); background:rgba(14,11,18,.84); backdrop-filter:blur(9px);
+  }
+  .brand{display:flex; align-items:center; gap:10px; font-size:15px}
+  .brand .seal{
+    width:30px;height:30px;border-radius:50%; display:grid; place-items:center;
+    background:linear-gradient(150deg,#ffc79b,#c96f45); color:#20130a; font-weight:800; font-size:12px;
+  }
+  nav.top{display:flex; gap:4px; flex-wrap:wrap}
+  nav.top a{font-size:13px; color:var(--dim); padding:6px 10px; border-radius:8px}
+  nav.top a:hover{color:var(--ink); background:rgba(240,169,124,.12); text-decoration:none}
+
+  .scene-wrap{padding:clamp(10px,2vw,18px) clamp(10px,3vw,30px) 0}
+  #scene{width:100%; height:clamp(150px,22vw,215px); display:block; border-radius:14px; border:1px solid var(--line); background:#0d0a12}
+  .scene-cap{display:flex; justify-content:space-between; gap:12px; padding:8px 4px 0; font-size:12.5px; color:var(--dim)}
+
+  main{max-width:960px; margin:0 auto; padding:0 clamp(12px,3vw,24px) 60px}
+  .hero{padding:clamp(18px,4vw,32px) 0 4px; text-align:center}
+  h1{font-size:clamp(30px,5.8vw,50px); margin:0 0 10px; font-weight:800;
+     background:linear-gradient(180deg,#fff1e3,#f0a97c 78%); -webkit-background-clip:text; background-clip:text; color:transparent}
+  .hero p{margin:0 auto; max-width:620px; color:var(--dim); font-size:clamp(14px,2.1vw,16.5px); line-height:1.95}
+
+  .panel{margin-top:18px; padding:clamp(14px,2.6vw,20px); border:1px solid var(--line); border-radius:14px; background:rgba(255,255,255,.035)}
+  .panel h2{font-size:13.5px; margin:0 0 10px; color:var(--peach); letter-spacing:.3px}
+  .row{display:flex; flex-wrap:wrap; gap:7px}
+  input[type=text]{font-family:inherit; font-size:15px; color:var(--ink); background:#150f19; border:1px solid var(--line);
+    border-radius:10px; padding:11px 13px; width:100%}
+  input[type=text]:focus{outline:2px solid rgba(240,169,124,.45); outline-offset:1px}
+  .inline{display:flex; gap:8px; flex-wrap:wrap; margin-top:10px}
+  .inline input{flex:1 1 200px}
+  .chip{cursor:pointer; font-family:inherit; font-size:13.5px; padding:8px 14px; border-radius:999px;
+        border:1px solid var(--line); background:rgba(255,255,255,.04); color:var(--ink)}
+  .chip:hover{background:rgba(240,169,124,.12)}
+  .chip[aria-pressed="true"]{background:linear-gradient(180deg,#f7c39f,#e08b58); color:#22130a; border-color:#c96f45; font-weight:700}
+  .btn{cursor:pointer; font-family:inherit; font-size:14.5px; font-weight:700; padding:11px 20px; border-radius:10px;
+       border:1px solid #c96f45; color:#22130a; background:linear-gradient(180deg,#f9c9a6,#e79a67)}
+  .btn.ghost{background:transparent; color:var(--ink); border-color:var(--line); font-weight:500; font-size:13px; padding:8px 13px}
+
+  .progress{margin-top:18px; display:grid; grid-template-columns:auto 1fr; gap:16px; align-items:center}
+  #ring{width:96px; height:96px; display:block}
+  .pinfo b{font-size:22px; font-family:ui-monospace,monospace; color:#fff1e3}
+  .pinfo span{display:block; font-size:13px; color:var(--dim); margin-top:4px}
+
+  .list{margin-top:16px; display:grid; gap:8px}
+  .item{display:flex; gap:10px; align-items:flex-start; padding:12px 14px; border:1px solid var(--line);
+        border-radius:12px; background:rgba(255,255,255,.03)}
+  .item.done{opacity:.62}
+  .item.done .txt{text-decoration:line-through}
+  .item .cb{width:22px;height:22px;border-radius:6px;border:2px solid var(--peach); background:transparent;
+            cursor:pointer; flex:0 0 auto; margin-top:2px; display:grid; place-items:center; color:#22130a; font-weight:900; font-size:13px}
+  .item.done .cb{background:var(--teal); border-color:var(--teal)}
+  .item .txt{flex:1; font-size:15px; line-height:1.8}
+  .item .tag{font-size:11.5px; color:var(--teal); border:1px solid rgba(79,185,166,.4); border-radius:999px; padding:2px 9px; margin-inline-start:8px}
+  .item .del{background:none; border:none; color:var(--dim); cursor:pointer; font-size:15px; padding:2px 4px}
+  .item .del:hover{color:#ff9d9d}
+  .empty{color:var(--dim); font-size:13.5px; padding:12px 2px}
+
+  section.about{margin-top:30px}
+  section.about h2{font-size:17px; color:var(--peach); margin:0 0 10px}
+  section.about p{color:var(--dim); line-height:1.95; font-size:14.5px; margin:0 0 10px}
+  .grid3{display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:12px; margin-top:14px}
+  .card{padding:15px; border-radius:12px; border:1px solid var(--line); background:rgba(255,255,255,.025)}
+  .card b{display:block; margin-bottom:6px; font-size:14px}
+  .card span{color:var(--dim); font-size:13px; line-height:1.85}
+
+  footer.site{
+    border-top:1px solid var(--line); padding:22px clamp(14px,4vw,42px);
+    display:flex; flex-wrap:wrap; gap:10px; justify-content:space-between; align-items:center;
+    color:var(--dim); font-size:13px;
+  }
+  footer.site .links{display:flex; gap:14px; flex-wrap:wrap}
+  .toast{position:fixed; inset-inline:0; bottom:20px; margin:auto; width:max-content; max-width:90vw;
+    padding:10px 18px; border-radius:999px; font-size:14px; z-index:60; pointer-events:none;
+    background:rgba(16,10,18,.96); border:1px solid var(--line); color:var(--ink);
+    opacity:0; transform:translateY(10px); transition:.25s}
+  .toast.on{opacity:1; transform:none}
+  @media (max-width:560px){ .brand .txt{display:none} .progress{grid-template-columns:1fr; justify-items:center; text-align:center} }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="brand">
+    <div class="seal">AK</div>
+    <span class="txt">Eng Amer Karim · AK125</span>
+    <span style="color:var(--peach); font-weight:700">أمنية</span>
+  </div>
+  <nav class="top">
+    <a href="#add">ضيف أمنية</a>
+    <a href="#list">قايمتك</a>
+    <a href="#about">عن المشروع</a>
+  </nav>
+</header>
+
+<div class="scene-wrap">
+  <canvas id="scene" aria-label="مشهد: فوانيس ورقية طايرة في سما الليل، ونورها دافي"></canvas>
+  <div class="scene-cap">
+    <span>فوانيس ورقية طايرة في الليل — كل واحد فيه أمنية</span>
+    <span id="clock">—</span>
+  </div>
+</div>
+
+<main>
+  <div class="hero">
+    <h1>أمنية</h1>
+    <p>اكتب أمانيك وصنّفها، وعلّم على اللي خلص منها. القايمة بتتحفظ عندك في المتصفح، ونسبة اللي خلصته بتتحدّث لوحدها.</p>
+  </div>
+
+  <section class="panel" id="add">
+    <h2>أمنية جديدة</h2>
+    <input type="text" id="wishText" placeholder="اكتب أمنيتك هنا…" autocomplete="off">
+    <div class="row" id="cats" style="margin-top:10px"></div>
+    <div class="inline">
+      <button class="btn" id="addBtn">ضيف للقايمة</button>
+      <button class="btn ghost" id="copyBtn">انسخ القايمة</button>
+      <button class="btn ghost" id="soundBtn" aria-pressed="true">الصوت: مفتوح</button>
+    </div>
+  </section>
+
+  <div class="progress">
+    <canvas id="ring" width="200" height="200" aria-label="نسبة اللي خلصته"></canvas>
+    <div class="pinfo">
+      <b id="pct">0%</b>
+      <span id="counts">لسه مفيش أماني — ابدأ بأول واحدة.</span>
+    </div>
+  </div>
+
+  <section class="list" id="list"></section>
+
+  <section class="about" id="about">
+    <h2>عن أمنية</h2>
+    <p>أمنية قايمة أماني بسيطة: كل أمنية ليها تصنيف (سفر، تعلّم، شغل، ناس، حاجات صغيرة)، وتقدر تعلّم عليها لما تخلصها أو تمسحها. النسبة بتتحسب من عدد اللي خلص على الإجمالي، والقايمة كلها متخزنة في المتصفح عندك (localStorage) — مفيش سيرفر ومفيش حساب.</p>
+    <div class="grid3">
+      <div class="card"><b>محفوظة عندك</b><span>تقفل الصفحة وتفتحها تاني — القايمة زي ما هي.</span></div>
+      <div class="card"><b>نسبة حقيقية</b><span>بتحسب من الأرقام الفعلية، مش تقدير.</span></div>
+      <div class="card"><b>جاهزة تنسخ</b><span>زرار واحد بينسخ القايمة كلها مع اللي خلص.</span></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div>Eng Amer Karim · AK125</div>
+  <div class="links">
+    <a href="https://cv-amer.vercel.app/" target="_blank" rel="noopener">السيرة</a>
+    <a href="https://github.com/amerkarim114-hab" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://www.youtube.com/@Elfolazy" target="_blank" rel="noopener">YouTube</a>
+    <a href="https://www.instagram.com/amer_karim181/" target="_blank" rel="noopener">Instagram</a>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  var CATS = ["سفر","تعلّم","شغل","ناس","حاجات صغيرة"];
+  var KEY = "omniya-list-v1";
+  var state = { cat: "سفر", items: [] };
+  var soundOn = true;
+
+  var elCats = document.getElementById("cats");
+  var elList = document.getElementById("list");
+  var elToast = document.getElementById("toast");
+  var ring = document.getElementById("ring");
+  var rctx = ring.getContext("2d");
+
+  function toast(t){
+    elToast.textContent = t;
+    elToast.classList.add("on");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function(){ elToast.classList.remove("on"); }, 1600);
+  }
+  var actx = null;
+  function beep(f, d){
+    if (!soundOn) return;
+    try{
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+      var t = actx.currentTime, o = actx.createOscillator(), g = actx.createGain();
+      o.type = "sine"; o.frequency.value = f || 560;
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.07, t + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + (d || 0.26));
+      o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t + (d || 0.28));
+    }catch(e){}
+  }
+
+  function load(){
+    try{
+      var raw = localStorage.getItem(KEY);
+      if (raw) state.items = JSON.parse(raw) || [];
+    }catch(e){ state.items = []; }
+  }
+  function save(){
+    try{ localStorage.setItem(KEY, JSON.stringify(state.items)); }catch(e){}
+  }
+
+  function addWish(text, cat){
+    var t = (text || "").trim();
+    if (!t){ toast("اكتب الأمنية الأول"); return null; }
+    var item = { id: Date.now() + "-" + Math.floor(Math.random()*1000), text: t, cat: cat || state.cat, done: false };
+    state.items.unshift(item);
+    save(); render(); beep(660);
+    return item;
+  }
+  function toggle(id){
+    var it = state.items.filter(function(x){ return x.id === id; })[0];
+    if (!it) return;
+    it.done = !it.done;
+    save(); render();
+    beep(it.done ? 760 : 420, 0.18);
+  }
+  function remove(id){
+    state.items = state.items.filter(function(x){ return x.id !== id; });
+    save(); render(); beep(340, 0.16);
+  }
+
+  function stats(){
+    var total = state.items.length;
+    var done = state.items.filter(function(x){ return x.done; }).length;
+    var pct = total ? Math.round(done * 100 / total) : 0;
+    return { total: total, done: done, pct: pct };
+  }
+
+  function drawRing(pct){
+    var W = ring.width, H = ring.height, cx = W/2, cy = H/2, r = W*0.38;
+    rctx.clearRect(0,0,W,H);
+    rctx.lineWidth = 14;
+    rctx.strokeStyle = "rgba(240,169,124,0.18)";
+    rctx.beginPath(); rctx.arc(cx, cy, r, 0, Math.PI*2); rctx.stroke();
+
+    var start = -Math.PI/2;
+    var end = start + (Math.PI*2) * (pct/100);
+    var grad = rctx.createLinearGradient(0, 0, W, H);
+    grad.addColorStop(0, "#4fb9a6"); grad.addColorStop(1, "#f0a97c");
+    rctx.strokeStyle = grad;
+    rctx.lineCap = "round";
+    rctx.beginPath(); rctx.arc(cx, cy, r, start, end); rctx.stroke();
+
+    rctx.fillStyle = "#fff1e3";
+    rctx.font = "700 34px ui-monospace, monospace";
+    rctx.textAlign = "center"; rctx.textBaseline = "middle";
+    rctx.fillText(pct + "%", cx, cy);
+  }
+
+  function render(){
+    var s = stats();
+    drawRing(s.pct);
+    document.getElementById("pct").textContent = s.pct + "%";
+    document.getElementById("counts").textContent = s.total
+      ? (s.done + " خلصت من " + s.total + " أمنية")
+      : "لسه مفيش أماني — ابدأ بأول واحدة.";
+
+    elList.innerHTML = "";
+    if (!state.items.length){
+      elList.innerHTML = '<div class="empty">القايمة فاضية. اكتب أول أمنية فوق ودوس «ضيف للقايمة».</div>';
+      return;
+    }
+    state.items.forEach(function(it){
+      var row = document.createElement("div");
+      row.className = "item" + (it.done ? " done" : "");
+
+      var cb = document.createElement("button");
+      cb.className = "cb"; cb.type = "button";
+      cb.textContent = it.done ? "✓" : "";
+      cb.setAttribute("aria-label", it.done ? "شيل علامة الخلاص" : "علّم كخلصت");
+      cb.addEventListener("click", function(){ toggle(it.id); });
+
+      var txt = document.createElement("div");
+      txt.className = "txt";
+      txt.textContent = it.text;
+      var tag = document.createElement("span");
+      tag.className = "tag"; tag.textContent = it.cat;
+      txt.appendChild(tag);
+
+      var del = document.createElement("button");
+      del.className = "del"; del.type = "button"; del.textContent = "×";
+      del.setAttribute("aria-label", "امسح");
+      del.addEventListener("click", function(){ remove(it.id); });
+
+      row.appendChild(cb); row.appendChild(txt); row.appendChild(del);
+      elList.appendChild(row);
+    });
+  }
+
+  CATS.forEach(function(c){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "chip"; b.textContent = c;
+    b.setAttribute("aria-pressed", String(c === state.cat));
+    b.addEventListener("click", function(){
+      state.cat = c;
+      Array.prototype.forEach.call(elCats.children, function(x){
+        x.setAttribute("aria-pressed", String(x === b));
+      });
+      beep(500, 0.12);
+    });
+    elCats.appendChild(b);
+  });
+
+  document.getElementById("addBtn").addEventListener("click", function(){
+    var inp = document.getElementById("wishText");
+    var it = addWish(inp.value, state.cat);
+    if (it){ inp.value = ""; inp.focus(); toast("اتضافت للقايمة"); }
+  });
+  document.getElementById("wishText").addEventListener("keydown", function(e){
+    if (e.key === "Enter"){
+      var it = addWish(this.value, state.cat);
+      if (it){ this.value = ""; toast("اتضافت للقايمة"); }
+    }
+  });
+
+  document.getElementById("copyBtn").addEventListener("click", function(){
+    if (!state.items.length){ toast("القايمة فاضية"); return; }
+    var lines = ["أمنية — Eng Amer Karim · AK125", ""];
+    state.items.forEach(function(it){
+      lines.push((it.done ? "[✓] " : "[ ] ") + it.text + "  (" + it.cat + ")");
+    });
+    var s = stats();
+    lines.push("");
+    lines.push("خلصت " + s.done + " من " + s.total + " — " + s.pct + "%");
+    var txt = lines.join("\n");
+    function ok(){ toast("القايمة اتنسخت"); }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(ok, function(){ fb(txt, ok); });
+    } else fb(txt, ok);
+  });
+  function fb(txt, ok){
+    var ta = document.createElement("textarea");
+    ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); ok(); }catch(e){ toast("مش قادر ينسخ من المتصفح ده"); }
+    document.body.removeChild(ta);
+  }
+
+  var sBtn = document.getElementById("soundBtn");
+  sBtn.addEventListener("click", function(){
+    soundOn = !soundOn;
+    sBtn.textContent = "الصوت: " + (soundOn ? "مفتوح" : "مقفول");
+    sBtn.setAttribute("aria-pressed", String(soundOn));
+    if (soundOn) beep(700, 0.12);
+  });
+
+  function tick(){
+    var d = new Date();
+    document.getElementById("clock").textContent =
+      String(d.getHours()).padStart(2,"0") + ":" + String(d.getMinutes()).padStart(2,"0");
+  }
+  tick(); setInterval(tick, 20000);
+
+  /* ---------- scene: floating paper lanterns ---------- */
+  var cv = document.getElementById("scene");
+  var ctx = cv.getContext("2d");
+  var W = 0, H = 0, DPR = Math.min(window.devicePixelRatio || 1, 2);
+  var raf = 0, t0 = performance.now();
+  var lanterns = [];
+
+  function size(){
+    var r = cv.getBoundingClientRect();
+    W = Math.max(320, Math.round(r.width));
+    H = Math.max(140, Math.round(r.height));
+    cv.width = Math.round(W*DPR); cv.height = Math.round(H*DPR);
+    ctx.setTransform(DPR,0,0,DPR,0,0);
+    ctx.direction = "ltr";
+    lanterns = [];
+    for (var i = 0; i < 9; i++){
+      lanterns.push({
+        x: Math.random()*W,
+        y: Math.random()*H,
+        s: 0.6 + Math.random()*0.8,
+        v: 6 + Math.random()*12,
+        ph: Math.random()*Math.PI*2
+      });
+    }
+  }
+
+  function draw(now){
+    var t = (now - t0)/1000;
+    ctx.clearRect(0,0,W,H);
+
+    var sky = ctx.createLinearGradient(0,0,0,H);
+    sky.addColorStop(0,"#0b0a14"); sky.addColorStop(0.6,"#1b1220"); sky.addColorStop(1,"#2a1720");
+    ctx.fillStyle = sky; ctx.fillRect(0,0,W,H);
+
+    /* stars */
+    for (var i = 0; i < 40; i++){
+      var sx = ((i*97) % 1000)/1000 * W;
+      var sy = ((i*61) % 1000)/1000 * H*0.72;
+      var tw = 0.25 + 0.5*Math.abs(Math.sin(t*0.9 + i));
+      ctx.fillStyle = "rgba(255,240,225," + tw.toFixed(2) + ")";
+      ctx.fillRect(sx, sy, 1.4, 1.4);
+    }
+
+    /* distant buildings */
+    ctx.fillStyle = "rgba(10,8,14,0.85)";
+    for (var b = 0; b < 9; b++){
+      var bw = W/9;
+      var bh = H*0.10 + ((b*37) % 40);
+      ctx.fillRect(b*bw, H - bh, bw*0.94, bh);
+    }
+
+    /* lanterns */
+    lanterns.forEach(function(l, idx){
+      l.y -= l.v * 0.016;
+      if (l.y < -40){ l.y = H + 30; l.x = Math.random()*W; }
+      var x = l.x + Math.sin(t*0.7 + l.ph) * 8;
+      var w = 16*l.s, h = 22*l.s;
+
+      var glow = ctx.createRadialGradient(x, l.y, 2, x, l.y, w*3.4);
+      glow.addColorStop(0, "rgba(255,196,130,0.35)");
+      glow.addColorStop(1, "rgba(255,196,130,0)");
+      ctx.fillStyle = glow;
+      ctx.beginPath(); ctx.arc(x, l.y, w*3.4, 0, Math.PI*2); ctx.fill();
+
+      ctx.beginPath();
+      ctx.moveTo(x - w/2, l.y + h*0.2);
+      ctx.quadraticCurveTo(x - w*0.62, l.y - h*0.7, x, l.y - h*0.95);
+      ctx.quadraticCurveTo(x + w*0.62, l.y - h*0.7, x + w/2, l.y + h*0.2);
+      ctx.closePath();
+      ctx.fillStyle = "rgba(255,205,150,0.92)"; ctx.fill();
+      ctx.strokeStyle = "rgba(120,60,30,0.35)"; ctx.lineWidth = 1; ctx.stroke();
+
+      /* flame dot */
+      ctx.beginPath(); ctx.arc(x, l.y + h*0.18, 1.8*l.s, 0, Math.PI*2);
+      ctx.fillStyle = "rgba(255,255,220,0.95)"; ctx.fill();
+    });
+
+    /* warm haze at the bottom */
+    var haze = ctx.createLinearGradient(0, H*0.65, 0, H);
+    haze.addColorStop(0, "rgba(255,170,110,0)");
+    haze.addColorStop(1, "rgba(255,170,110,0.12)");
+    ctx.fillStyle = haze; ctx.fillRect(0, H*0.65, W, H*0.35);
+
+    var vig = ctx.createRadialGradient(W/2,H*0.5,H*0.28,W/2,H*0.5,H*1.05);
+    vig.addColorStop(0,"rgba(0,0,0,0)"); vig.addColorStop(1,"rgba(0,0,0,0.6)");
+    ctx.fillStyle = vig; ctx.fillRect(0,0,W,H);
+
+    raf = requestAnimationFrame(draw);
+  }
+
+  window.addEventListener("resize", function(){
+    cancelAnimationFrame(raf); size(); raf = requestAnimationFrame(draw);
+  });
+  size(); raf = requestAnimationFrame(draw);
+
+  /* test hook */
+  window.__omniya = {
+    state: state,
+    cats: CATS,
+    add: addWish,
+    toggle: toggle,
+    remove: remove,
+    stats: stats,
+    items: function(){ return state.items.map(function(x){ return {text:x.text, cat:x.cat, done:x.done}; }); },
+    clearAll: function(){ state.items = []; save(); render(); }
+  };
+
+  load();
+  render();
+})();
+</script>
+</body>
+</html>
